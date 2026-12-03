@@ -105,7 +105,199 @@
 @media(max-width:1050px){.contact-inner.contact-grid{grid-template-columns:1fr;gap:34px}.contact-direct{margin-top:30px}.contact-form{max-width:720px;width:100%}}
 @media(max-width:800px){.hero-offerings{width:min(660px,100%)}.hero-offering strong{font-size:15px}}
 @media(max-width:550px){.hero{min-height:800px;height:auto;padding-top:139px;padding-bottom:90px}.hero-offerings{grid-template-columns:1fr;margin-top:21px}.hero-offering,.hero-offering + .hero-offering{padding:10px 4px 11px;border-left:0}.hero-offering + .hero-offering{border-top:1px solid #4a4f4e}.hero-offering-index{font-size:9px}.hero-offering strong{font-size:14px}.hero-offerings + .hero-actions{margin-top:20px}.contact-form{padding:24px 19px 27px}.contact-inner.contact-grid{gap:25px}.contact-direct{margin-top:32px}.contact-selected{gap:12px}}
+.demo-industry{border:1px solid var(--line);background:#131618;padding:25px 30px;margin:0 0 28px}
+.demo-industry ul{list-style:none;margin:16px 0 20px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 26px}
+.demo-industry li{font-size:12px;color:var(--muted);line-height:1.8}
+.demo-industry li strong{display:block;color:var(--fg);font-weight:500;margin-bottom:3px}
+.demo-industry p{font-size:12px;color:var(--muted);margin:0 0 18px}
+@media(max-width:650px){.demo-industry{padding:20px}.demo-industry ul{grid-template-columns:1fr}}
 
+/* Desktop: left-aligned editorial composition in a centered stage. */
+@media (min-width:801px) {
+  :root { --desktop-gutter:max(5.2vw, calc((100% - 1240px) / 2)); --stage-width:1000px; --reading-width:740px; }
+  .site-header { padding:24px var(--desktop-gutter); align-items:center; }
+  .brand { font-size:19px; }
+  .brand-annotation { font-size:10px; margin-top:5px; }
+  .desktop-nav { gap:clamp(18px,2.5vw,38px); align-items:center; }
+  .desktop-nav a { display:flex; flex-direction:column; gap:3px; font-size:13px; letter-spacing:.04em; padding:8px 0; }
+  .desktop-nav small { font-size:10px; color:#a1a6a4; }
+  .desktop-nav a:last-child { border:1px solid #777e79; padding:9px 15px; }
+  .desktop-nav a:last-child:hover { background:#e8e8e6; color:#111; }
+  .desktop-nav a:last-child:hover small { color:#505653; }
+
+  /* The reading axis and the compositional axis are distinct: left-aligned type within a centered stage. */
+  .hero { min-height:clamp(700px,100svh,1020px); height:auto; max-height:none; justify-content:center; padding:136px var(--desktop-gutter) 92px; text-align:left; isolation:isolate; }
+  .hero-main { width:100%; max-width:var(--stage-width); margin-inline:auto; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:20px; align-items:start; text-align:left; }
+  .hero-main .eyebrow { grid-column:1/-1; justify-self:start; font-size:11px; letter-spacing:.15em; color:#a8afad; margin:0; }
+  .hero h1 { grid-column:1/-1; font-size:clamp(47px,6vw,88px); line-height:1.42; letter-spacing:.035em; margin:28px 0 25px; font-weight:400; text-align:left; }
+  .hero-desc { grid-column:1/8; grid-row:3; text-align:left; justify-self:start; max-width:590px; font-size:15px; line-height:1.95; color:#c9cecb; margin:0; text-wrap:pretty; }
+  .hero-offerings { grid-column:9/-1; grid-row:3/span 2; width:100%; margin:16px 0 0; align-self:end; border-top:1px solid #4b514e; grid-template-columns:minmax(0,1fr); }
+  .hero-offering { grid-template-columns:105px minmax(0,1fr) 15px; align-items:center; text-align:left; gap:8px; padding:8px 0; }
+  .hero-offering + .hero-offering { border-left:0; border-top:1px solid #3c423f; padding:8px 0; }
+  .hero-offering-index { font-size:9px; letter-spacing:.06em; grid-column:auto; text-align:left; white-space:normal; color:#a9afac; }
+  .hero-offering strong { font-size:15px; text-align:left; white-space:normal; }
+  .hero-offering>span:last-child { text-align:right; }
+  .hero-offerings+.hero-actions { grid-column:1/9; grid-row:4; margin-top:24px; }
+  .hero-actions { justify-content:flex-start; gap:14px; }
+  .hero-actions .btn-primary,.hero-actions .text-link { display:inline-flex; align-items:center; justify-content:space-between; gap:28px; min-height:50px; padding:12px 22px; font-size:14px; border:1px solid #858c87; }
+  .hero-actions .btn-primary { border-color:#e8e8e6; }
+  .hero-actions .text-link:hover { background:#ffffff10; border-color:#e8e8e6; }
+  .hero-aside { display:none; }
+  .scroll-prompt { left:var(--desktop-gutter); transform:none; bottom:26px; white-space:nowrap; font-size:10px; color:#a1a7a4; }
+  .hero-art { right:auto; left:0; top:0; width:100%; height:100%; opacity:1; overflow:hidden; background:transparent; z-index:-1; pointer-events:none; }
+  .hero-art:before { content:""; position:absolute; inset:-24%; background:
+    radial-gradient(ellipse at 14% 73%,rgba(117,130,132,.12),transparent 37%),
+    radial-gradient(ellipse at 73% 43%,rgba(82,110,112,.24),transparent 38%),
+    radial-gradient(ellipse at 63% 87%,rgba(145,139,124,.075),transparent 38%); opacity:.85; filter:blur(36px); transform:translate3d(0,0,0); animation:nt-ambient 26s ease-in-out infinite alternate; }
+  .art-ring { border-color:rgba(197,210,205,.14); transform:translate(-50%,-50%) rotate(-19deg) scaleY(.74); top:45%; left:65%; box-shadow:none; }
+  .art-ring-one { width:min(76vw,1070px); }
+  .art-ring-two { width:min(62vw,870px); }
+  .art-ring-three { width:min(46vw,650px); }
+  .art-core { top:45%; left:65%; width:min(34vw,480px); transform:translate(-50%,-50%); opacity:.35; }
+  .cross-one { left:13%; top:33%; opacity:.55; }
+  .cross-two { right:13%; bottom:35%; opacity:.55; }
+
+  /* Each section has its own visual rhythm, not identical centered stacks. */
+  .section,.contact-section { padding:88px var(--desktop-gutter) 100px; }
+  .section-top { justify-content:space-between; gap:22px; margin-bottom:48px; }
+  .section-rule { flex:1 1 auto; }
+  .section-no,.section-ja { font-size:12px; }
+  .section-intro { display:block; max-width:var(--stage-width); margin:0 auto 42px; text-align:left; }
+  .section-intro h2,.about-grid h2 { font-size:clamp(36px,4.3vw,60px); line-height:1.45; font-weight:400; letter-spacing:.025em; }
+  .section-intro h2,.about-grid h2,.contact-copy h2 { text-align:left; }
+  .section-intro h2 br,.contact-copy h2 br { display:none; }
+  .section-intro p,.about-grid>div:nth-child(2)>p { font-size:15px; line-height:2; color:#c5c9c7; max-width:var(--reading-width); margin:18px 0 0; }
+
+  /* Service text follows the reading axis; numbering belongs to the outer margin. */
+  .service-list { max-width:var(--stage-width); margin:0 auto; display:block; border-top:1px solid var(--line); }
+  .service-item { display:block; text-align:left; padding:46px 0 50px; isolation:isolate; min-height:250px; }
+  .service-number { display:block; font-size:17px; line-height:1; letter-spacing:.04em; color:#87918c; font-weight:400; margin:0 0 13px; }
+  .service-content { max-width:var(--reading-width); width:100%; }
+  .service-content h3 { justify-content:start; gap:22px; font-size:clamp(29px,3.15vw,43px); letter-spacing:.025em; margin:12px 0 15px; }
+  .service-content h3 .arrow-mark { display:none; }
+  .service-content p { font-size:15px; line-height:1.95; color:#c2c6c4; max-width:620px; margin:0; }
+  .service-watermark { z-index:-1; right:0; bottom:-36px; font-size:clamp(100px,15vw,190px); color:#b2c4ba09; transform:none; opacity:1; line-height:1; }
+  .service-item:nth-child(2) .service-watermark { right:0; left:auto; }
+  .tag-list { margin-top:20px; justify-content:start; }
+  .tag-list span { font-size:12px; padding:5px 10px; }
+  .service-content>div:last-child { justify-content:start; }
+  .inline-arrow,.text-link { font-size:14px; }
+  .philosophy { justify-content:flex-start; align-items:center; margin:34px auto 0; text-align:left; max-width:var(--stage-width); }
+  .philosophy p { font-size:17px; }
+
+  /* A featured sample acts as a visual anchor. The rest are supporting examples. */
+  .notice { font-size:13px; color:#b6bcba; text-align:left; max-width:var(--stage-width); margin:0 auto 32px; }
+  .examples-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 26px; background:transparent; border:0; max-width:var(--stage-width); margin-inline:auto; align-items:start; }
+  .example-card,.example-large { grid-column:auto; min-height:0; padding:16px 0 24px; border:0; border-top:1px solid #393f3c; background:transparent; min-width:0; }
+  .example-card:hover { background:transparent; }
+  .example-card:first-child { grid-column:1/-1; width:100%; justify-self:start; padding:22px 0 34px; margin-bottom:6px; }
+  .example-visual,.example-card.example-large .example-visual { min-height:170px; margin:17px 0 18px; }
+  .example-card:first-child .example-visual { min-height:clamp(230px,23vw,330px); margin:20px 0 23px; background:radial-gradient(ellipse at 52% 48%,#303735,#181e1c 56%,#121514 86%); }
+  .visual-csv { gap:clamp(24px,5vw,80px); padding:18px; }
+  .visual-csv .sheet-stack { flex:0 0 120px; width:120px; height:150px; padding:18px; }
+  .visual-csv .flow-arrow { font-size:52px; }
+  .visual-csv .mini-chart { width:min(270px,40%); height:160px; min-width:0; gap:17px; }
+  .visual-csv .mini-chart i { width:25px; }
+  .example-card h3 { font-size:20px; line-height:1.5; }
+  .example-card:first-child h3 { font-size:clamp(24px,2.5vw,34px); }
+  .example-card:first-child .inline-arrow { margin-top:12px; }
+  .example-card p { font-size:14px; line-height:1.8; color:#b9bfbd; }
+  .example-overline { font-size:11px; }
+  .example-price { font-size:19px; }
+  .example-card:first-child .example-price { font-size:24px; }
+
+  /* Preserve practical comparison and input layouts. */
+  .demo-industry { max-width:var(--stage-width); margin:0 auto 28px; text-align:left; }
+  .demo-industry ul { text-align:left; }
+  .demo-industry li,.demo-industry p,.demo-help { font-size:13px; color:#b9bfbd; }
+  .demo-panel { max-width:1000px; margin-inline:auto; }
+  .demo-input,.demo-output { padding:28px; min-width:0; }
+  .demo-input textarea,.demo-input label,.demo-controls button { font-size:14px; }
+  .price-heading { justify-content:flex-start; padding:18px 0; max-width:var(--stage-width); margin-inline:auto; text-align:left; }
+  .price-card-grid { max-width:1000px; margin-inline:auto; }
+  .price-card { min-height:285px; padding:24px; }
+  .price-card p,.price-card ul { font-size:14px; line-height:1.85; color:#bec4c1; }
+  .web-heading { margin-top:34px; }
+  .web-prices { max-width:var(--stage-width); margin-inline:auto; }
+  .estimator { max-width:1000px; margin:52px auto 0; }
+  .estimator-header { justify-content:space-between; text-align:left; }
+  .estimator-icon { display:none; }
+  .estimator-body { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .option-row,.choice-tab,.estimate-line { font-size:14px; }
+  .option-row small,.estimate-disclaimer,.plan-includes,.option-help { font-size:12px; }
+  .process-grid { max-width:var(--stage-width); margin-inline:auto; text-align:left; }
+  .process-grid article,.process-grid article+article { padding:26px 18px 20px; }
+  .process-grid h3 { margin-top:18px; font-size:18px; }
+  .process-grid p { font-size:14px; color:#b9bfbd; line-height:1.9; }
+
+  /* About: a central statement, with founder and background information at its edges. */
+  .about-grid { display:block; text-align:left; max-width:var(--stage-width); margin-inline:auto; }
+  .about-grid>div:first-child { padding:18px 0 42px; position:relative; isolation:isolate; }
+  .about-grid>div:first-child::after { content:"NT"; position:absolute; right:0; bottom:0; z-index:-1; font-family:var(--serif); font-size:clamp(130px,20vw,250px); line-height:.95; letter-spacing:-.10em; color:#c5d2ca08; pointer-events:none; }
+  .about-grid h2 { font-size:clamp(42px,5.1vw,70px); line-height:1.4; }
+  .about-quote { margin:24px 0 0; text-align:left; font-size:18px; line-height:1.9; color:#c4c9c6; }
+  .about-grid>div:nth-child(2) { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:22px; row-gap:10px; text-align:left; border-top:1px solid var(--line); padding:28px 0 0; align-items:start; }
+  .about-grid>div:nth-child(2)>.mini-label { grid-column:1/7; }
+  .about-grid>div:nth-child(2)>p { grid-column:1/8; grid-row:2; margin:0; max-width:600px; }
+  .founder { grid-column:9/-1; grid-row:1/span 2; justify-items:start; margin:0; padding:6px 0 6px 20px; border-top:0; border-left:1px solid var(--line); }
+  .founder a { justify-self:start; }
+  .contact-inner.contact-grid { display:grid; grid-template-columns:minmax(0,1fr); justify-items:start; gap:34px; max-width:var(--stage-width); margin-inline:auto; }
+  .contact-copy { max-width:100%; width:100%; text-align:left; }
+  .contact-inner h2 { font-size:clamp(40px,4.5vw,60px); line-height:1.4; text-wrap:balance; }
+  .contact-inner p { font-size:15px; }
+  .contact-form { gap:16px; padding:28px; width:100%; max-width:none; text-align:left; }
+  .contact-field label { font-size:14px; }
+  .contact-field textarea { min-height:130px; }
+  .contact-direct { margin:22px 0 0; max-width:500px; }
+  .contact-direct .contact-email { justify-content:space-between; }
+  .contact-direct .contact-email span { margin-left:12px; }
+  .site-footer { padding:24px var(--desktop-gutter) 32px; justify-content:space-between; text-align:left; flex-wrap:wrap; gap:24px; }
+  .site-footer span,.site-footer a { font-size:11px; }
+}
+@keyframes nt-ambient { from { transform:translate3d(-2%,-1%,0) rotate(-5deg); } to { transform:translate3d(3%,2%,0) rotate(5deg); } }
+@media (min-width:801px) and (max-width:1100px) {
+  .hero { min-height:clamp(670px,100svh,850px); padding-top:124px; padding-bottom:90px; }
+  .hero-main { column-gap:12px; }
+  .hero h1 { font-size:clamp(43px,6.1vw,70px); margin:24px 0; }
+  .hero-desc { grid-column:1/-1; grid-row:auto; text-align:left; justify-self:start; max-width:650px; }
+  .hero-offerings { grid-column:1/-1; grid-row:auto; width:min(480px,100%); margin:17px 0 0; }
+  .hero-offering { grid-template-columns:105px minmax(0,1fr) 24px; }
+  .hero-offerings+.hero-actions { grid-column:1/-1; grid-row:auto; margin-top:22px; }
+  .section,.contact-section { padding-top:68px; padding-bottom:80px; }
+  .section-top { margin-bottom:36px; }
+  .service-item { padding:38px 0; }
+  .examples-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 22px; }
+  .example-price { font-size:16px; }
+  .example-overline { gap:8px; }
+  .contact-form { padding:22px; }
+  .estimator-body { grid-template-columns:minmax(0,1fr); }
+  .estimator-options { border-right:0; border-bottom:1px solid var(--line); }
+}
+@media (min-width:801px) and (max-height:730px) {
+  .hero { min-height:640px; padding-top:116px; padding-bottom:72px; }
+  .hero h1 { font-size:clamp(40px,4.6vw,67px); margin:14px 0 20px; line-height:1.3; }
+  .hero-desc { font-size:14px; line-height:1.75; }
+  .hero-offering,.hero-offering + .hero-offering { padding-top:5px; padding-bottom:5px; }
+  .hero-offerings+.hero-actions { margin-top:20px; }
+  .scroll-prompt { bottom:16px; }
+}
+@supports (animation-timeline:view()) {
+  @media (min-width:801px) and (prefers-reduced-motion:no-preference) {
+    @keyframes nt-watermark-drift { from { translate:0 16px; } to { translate:0 -16px; } }
+    .service-watermark { animation:nt-watermark-drift linear both; animation-timeline:view(); animation-range:entry 0% exit 100%; }
+  }
+}
+@media (min-width:801px) and (prefers-reduced-motion:reduce) {
+  .hero-art:before { animation:none; }
+}
+
+
+
+/* Wide desktop: the folio sits outside the reading column, without consuming its width. */
+@media (min-width:1280px) {
+  .service-item { overflow:visible; clip-path:inset(0 0 0 -90px); }
+  .service-number { position:absolute; right:calc(100% + 28px); top:47px; margin:0; font-size:37px; letter-spacing:-.03em; }
+}
 </style>
   
 </head>
@@ -116,11 +308,11 @@
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="NT Relay ホーム">NT RELAY<span class="brand-dot">.</span><span class="brand-annotation">DESIGN / BUILD / IMPROVE</span></a>
     <nav class="desktop-nav" aria-label="メインナビゲーション">
-      <a href="#services"><small>01</small>SERVICES</a>
-      <a href="#examples"><small>02</small>EXAMPLES</a>
-      <a href="#pricing"><small>03</small>PRICING</a>
-      <a href="#about"><small>04</small>ABOUT</a>
-      <a href="#contact"><small>05</small>CONTACT</a>
+      <a href="#services"><small>01</small>サービス</a>
+      <a href="#examples"><small>02</small>制作イメージ</a>
+      <a href="#pricing"><small>03</small>料金</a>
+      <a href="#about"><small>04</small>事業について</a>
+      <a href="#contact"><small>05</small>お問い合わせ</a>
     </nav>
     <button class="menu-toggle" id="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-nav">MENU <span class="hamburger" aria-hidden="true"><i></i><i></i></span></button>
   </header>
@@ -176,7 +368,6 @@
             <h3>Webサイト制作<span class="arrow-mark" aria-hidden="true">↗</span></h3>
             <p>伝えたい価値を整理し、問い合わせや予約につながる導線を設計。見た目だけでなく、事業上の役割を持つサイトを制作します。</p>
             <div class="tag-list"><span>企業サイト</span><span>店舗サイト</span><span>LP</span><span>フォーム・予約導線</span></div>
-            <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:26px"><a class="inline-arrow" href="/agentic-commerce/">AI購買対応・ECサイトの改善を見る <span aria-hidden="true">↗</span></a><a class="inline-arrow" href="/ai-commerce-check/">AI購買対応を無料診断 <span aria-hidden="true">↗</span></a></div>
           </div>
           <div class="service-watermark" aria-hidden="true">WEB</div>
         </article>
@@ -256,7 +447,18 @@
       <div class="section-top"><span class="section-no">03 / TRY A DEMO</span><span class="section-rule"></span><span class="section-ja">操作デモ</span></div>
       <div class="section-intro">
         <h2 id="demo-heading">まず、試してみる。</h2>
-        <p>売上CSVの集計イメージをその場で操作できます。データはブラウザ内でのみ処理され、送信されません。</p>
+        <p>店舗売上のサンプルで、CSV集計の仕組みを体験できます。実際の業務では、業種やファイル形式に合わせて作る範囲を調整します。デモの入力はブラウザ内だけで処理され、送信されません。</p>
+      </div>
+      <div class="demo-industry">
+        <span class="mini-label">USE CASES / 業種別の活用例</span>
+        <ul>
+          <li><strong>製造・加工</strong>受注一覧・在庫・出荷実績の集計</li>
+          <li><strong>建設・工務店</strong>見積情報の転記・工事台帳・作業日報の集計</li>
+          <li><strong>運送・物流</strong>配送実績・運行日報・請求用データの集計</li>
+          <li><strong>卸売・小売</strong>受発注・商品別売上・請求用データの集計</li>
+        </ul>
+        <p>どれも対応可否は現在のファイルと業務手順によります。初回は実データ不要で、「受注CSVの集計」など作業名だけでも相談できます</p>
+        <a class="inline-arrow" href="#contact">作業名だけ相談する <span aria-hidden="true">↗</span></a>
       </div>
       <div class="demo-panel">
         <div class="demo-input">
@@ -286,9 +488,9 @@
       <div class="section-top"><span class="section-no">04 / PRICING</span><span class="section-rule"></span><span class="section-ja">料金</span></div>
       <div class="section-intro">
         <h2 id="pricing-heading">必要な分だけ。<br>料金は明確に。</h2>
-        <p>標準仕様の商品は固定価格。追加機能も内容ごとに料金を提示します。複雑な案件は、仕様を整理してから総額をお見積もりします。</p>
+        <p>標準仕様の範囲と料金の目安を掲載しています。追加機能や個別設計は、必要な条件を確認して着手前にお見積もりします。</p>
       </div>
-      <p class="notice">以下は価格設計中の試作表示です。正式公開前に提供範囲・価格を確定します。すべて税別。</p>
+      <p class="notice">以下は標準仕様の参考価格（税別）です。実際の入力形式・処理条件・納品範囲を確認し、正式なお見積もりで総額を確定します。相談のみで費用は発生しません。</p>
       <div class="price-heading">AUTOMATION <span>業務効率化・開発</span></div>
       <div class="price-card-grid">
         <article class="price-card"><span class="mini-label">LIGHT</span><h3>簡易ツール</h3><div class="price-amount">¥50,000</div><p>ひとつの定型業務を自動化</p><ul><li>定型入力1形式</li><li>定型処理1種類</li><li>出力1形式・簡易手順書</li></ul></article>
@@ -370,7 +572,7 @@
         <div class="contact-copy">
           <span class="mini-label">LET'S TALK.</span>
           <h2 id="contact-heading">まずは、<br>今の課題から。</h2>
-          <p>まだ何を作るか決まっていなくても構いません。<br>Webサイト・業務効率化・AI活用についてご相談ください。</p>
+          <p>まだ何を作るか決まっていなくても構いません。<br>「毎月の受注CSVの集計」など、作業名をひと言書くだけでも大丈夫です。初回は実データ不要です。</p>
           <div class="contact-direct">
             <span class="mini-label">DIRECT EMAIL</span>
             <a class="contact-email" href="mailto:naoya.takahashi@ntrelay.com?subject=NT%20Relay%E3%81%B8%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">naoya.takahashi@ntrelay.com <span aria-hidden="true">↗</span></a>
@@ -397,7 +599,7 @@
           </div>
           <div class="contact-field">
             <label for="contact-message">ご相談内容 <span>必須</span></label>
-            <textarea id="contact-message" name="message" rows="6" minlength="10" maxlength="4000" placeholder="現在の課題や、作りたいものについてお聞かせください。具体的な仕様が決まっていなくても大丈夫です。" required></textarea>
+            <textarea id="contact-message" name="message" rows="6" minlength="4" maxlength="4000" placeholder="例：毎月の受注CSVの集計を自動化したい（作業名だけでも大丈夫です）" required></textarea>
           </div>
           <p class="contact-privacy">送信内容はお問い合わせへの対応に使用します。外部フォームサービス（FormSubmit）を経由して送信され、送信後は確認画面に移動します。個人情報・機密情報の詳細は記載しないでください。</p>
           <button class="btn-primary contact-submit" type="submit">入力内容を送信する <span aria-hidden="true">↗</span></button>
@@ -406,7 +608,7 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div><span>NT RELAY © <span id="year">2026</span></span><span>WEB / AUTOMATION / AI</span></div><a href="/privacy/">PRIVACY</a> <a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><div><span>NT RELAY © <span id="year">2026</span></span><span>WEB / AUTOMATION / AI</span></div><a href="/agentic-commerce/">AI購買対応</a> <a href="/ai-commerce-check/">無料サイト診断</a> <a href="/privacy/">PRIVACY</a> <a href="#top">BACK TO TOP ↑</a></footer>
 <script>
 'use strict';
 
@@ -665,5 +867,8 @@
   }, {passive:true});
 })();
 </script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "255a3a24f3d24c98917a891ae056598a"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>

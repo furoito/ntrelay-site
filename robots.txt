@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /affiliate-factory-oauth-
 Disallow: /mcp/
+Disallow: /track.php
+Disallow: /ai-commerce-check/api.php
+Disallow: /ai-commerce-check/lib.php
 Disallow: /.well-known/
 Disallow: /ntrelay-probe.txt
 Disallow: /privacy/

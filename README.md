@@ -13,7 +13,7 @@ The contact form uses FormSubmit and may require re-activation when the origin h
 
 - `excel-automation/index.html` — Excel/CSV automation service, pricing, consultation
 - `excel-multiple-files/index.html` — Power Query tutorial and related service CTA
-- `sitemap.xml` — root and the two SEO pages
+- `sitemap.xml` — 7 public HTML pages (root, two Excel pages, and four AI commerce pages)
 - `robots.txt` — sitemap discovery
 
 **Deployment remains manual:** the GitHub repository does not publish to ConoHa automatically. To publish these changes, copy the two page directories and `sitemap.xml` into `public_html/ntrelay.com/`, and update **only** `index.html` and `robots.txt` in that directory. Do not remove or overwrite unrelated OAuth, MCP, `.well-known`, PHP, or other live hosting files. Verify HTTP 200, canonical URLs, navigation links, and the sitemap after upload.
@@ -47,3 +47,13 @@ The contact form uses FormSubmit and may require re-activation when the origin h
 **公開手順**: 既存のConoHa上の`public_html/ntrelay.com/`に`ai-commerce-check/`ディレクトリだけを追加し、別途`agentic-commerce/index.html`、ルート`index.html`、`sitemap.xml`の差分を確認して反映。OAuth/MCP/.well-known等の既存ファイルは変更しない。
 
 **テスト**: `php tests/ai-commerce-check-test.php`、`php -l`、`node --check`、不正URL拒否、正常なProduct JSON-LD、構造化データが欠落する場合を検証。商品ページの静的HTMLだけを確認するためWallet決済の成功やOpenAI推奨を判定したり、`Product` JSON-LDをOpenAIフィードの代替と扱ったりしない。
+
+## Production publication checks (2026-12-03)
+
+The December 1 production home layout and the existing first-party measurement additions are retained in source. Publish the four AI commerce directories, including their CSS, JavaScript, and PHP dependencies, before publishing the seven-URL sitemap. Apply the homepage footer links and robots.txt crawl exclusions as bounded file updates. The tracker remains POST-only and retains its noindex response. Its GET 405 is intentional.
+
+Before any upload, compare current remote hashes with a saved snapshot. Back up each overwritten file outside public_html. Do not deploy tests, backups, or this README to the public directory. Do not copy an older homepage over newer production work or delete unrelated OAuth, MCP, .well-known, PHP, privacy, or asset files.
+
+Completion requires GET 200 plus the expected HTML and canonical for all seven sitemap URLs with browser, mobile Googlebot, and desktop Googlebot user agents; CSS/JS 200 with correct content types; and a successful live JSON diagnosis. Keep the diagnostic API/library and tracking endpoint out of robots crawling. Confirm the existing contact form action and measurement calls remain intact without sending an inquiry.
+
+HTTP publication and Search Console indexing are separate states. Obtain the actual Search Console error URL list before claiming its historical Other 4xx warning has cleared.
